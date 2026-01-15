@@ -1,0 +1,134 @@
+﻿這是一個為 170Beauty 量身打造的全新網站提案。這個設計結合了時尚感與現代網紅行銷的俐落風格，重點在於透過 Model Cards (模特兒卡片) 展示每位成員的獨特魅力。
+我為您編寫了一份可以直接運行的 HTML/CSS (Tailwind CSS) 程式碼網頁原型，您可以將其儲存為 .html 檔案並直接在瀏覽器查看效果。
+________________
+170Beauty 網站設計概念範本
+1. 核心設計亮點
+* 動態 Model Cards：當鼠標懸停在卡片上時，會顯示 Instagram 連結與互動效果。
+* 響應式佈局：自動適應手機、平板與電腦螢幕。
+* YouTube 整合：直接嵌入最新的影音內容，提升視覺動態感。
+* 品牌色調：使用高雅的純白、深灰與香檳金（或粉色）作為點綴。
+________________
+2. 網站程式碼 (HTML/Tailwind CSS)
+
+
+HTML
+
+
+
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>170Beauty | 網紅行銷與模特兒經紀</title>
+   <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   <style>
+       .model-card:hover .instagram-overlay { opacity: 1; }
+       .gradient-text {
+           background: linear-gradient(to right, #d4a373, #faedcd);
+           -webkit-background-clip: text;
+           -webkit-text-fill-color: transparent;
+       }
+   </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+   <nav class="bg-white shadow-sm sticky top-0 z-50">
+       <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+           <h1 class="text-2xl font-bold tracking-widest text-gray-800">170BEAUTY</h1>
+           <div class="space-x-6 text-gray-600 font-medium">
+               <a href="#models" class="hover:text-pink-500 transition">旗下模特兒</a>
+               <a href="#video" class="hover:text-pink-500 transition">精彩影音</a>
+               <a href="#contact" class="hover:text-pink-500 transition">合作洽談</a>
+           </div>
+       </div>
+   </nav>
+
+   <header class="relative h-[60vh] flex items-center justify-center bg-gray-900 text-white">
+       <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1492724441997-5dc865305da7?auto=format&fit=crop&w=1200')] bg-cover bg-center"></div>
+       <div class="relative text-center px-4">
+           <h2 class="text-5xl md:text-7xl font-extrabold mb-4">Define Your Beauty</h2>
+           <p class="text-xl md:text-2xl font-light tracking-wide">專業網紅行銷 ‧ 頂尖模特兒經紀 ‧ 視覺美學專家</p>
+       </div>
+   </header>
+
+   <section id="models" class="py-20 max-w-7xl mx-auto px-4">
+       <div class="text-center mb-16">
+           <h3 class="text-3xl font-bold text-gray-800 mb-2">FEATURED MODELS</h3>
+           <div class="w-20 h-1 bg-pink-400 mx-auto"></div>
+       </div>
+
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+           <script>
+               const models = [
+                   { name: 'forever440295', handle: '@forever440295', link: 'https://www.instagram.com/forever440295/' },
+                   { name: 'minming0609', handle: '@minming0609', link: 'https://instagram.com/minming0609' },
+                   { name: 'kumatan0531', handle: '@kumatan0531', link: 'https://www.instagram.com/kumatan0531/' },
+                   { name: 'joanwu_0208', handle: '@joanwu_0208', link: 'https://www.instagram.com/joanwu_0208/' },
+                   { name: 'fuji950013', handle: '@fuji950013', link: 'https://www.instagram.com/fuji950013' },
+                   { name: 'melvin_m0719', handle: '@melvin_m0719', link: 'https://www.instagram.com/melvin_m0719' },
+                   { name: 'annacoco.co', handle: '@annacoco.co', link: 'https://www.instagram.com/annacoco.co/' },
+                   { name: 'fang_cen0130', handle: '@fang_cen0130', link: 'https://www.instagram.com/fang_cen0130/' },
+                   { name: '_candy_day', handle: '@_candy_day', link: 'https://www.instagram.com/_candy_day/' }
+               ];
+
+               document.write(models.map(model => `
+                   <div class="model-card relative overflow-hidden group bg-white rounded-xl shadow-lg transition-transform duration-300 hover:-translate-y-2">
+                       <div class="aspect-[3/4] bg-gray-200 overflow-hidden">
+                           <img src="https://via.placeholder.com/600x800?text=${model.name}" alt="${model.name}" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-500">
+                       </div>
+                       <div class="p-6">
+                           <h4 class="text-xl font-bold text-gray-800">${model.name}</h4>
+                           <p class="text-gray-500 mb-4">Fashion Influencer</p>
+                           <a href="${model.link}" target="_blank" class="inline-flex items-center text-pink-500 font-semibold hover:text-pink-600">
+                               <i class="fab fa-instagram mr-2"></i> Follow Her
+                           </a>
+                       </div>
+                   </div>
+               `).join(''));
+           </script>
+       </div>
+   </section>
+
+   <section id="video" class="py-20 bg-gray-100 text-center">
+       <div class="max-w-5xl mx-auto px-4">
+           <h3 class="text-3xl font-bold mb-8 italic">LATEST FROM 170BEAUTY TV</h3>
+           <div class="aspect-video rounded-2xl overflow-hidden shadow-2xl">
+               <iframe class="w-full h-full" src="https://www.youtube.com/embed?listType=user_uploads&list=170beauty" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+           </div>
+           <p class="mt-8">
+               <a href="https://www.youtube.com/@170beauty" target="_blank" class="bg-red-600 text-white px-8 py-3 rounded-full font-bold hover:bg-red-700 transition">
+                   訂閱我們的頻道
+               </a>
+           </p>
+       </div>
+   </section>
+
+   <footer id="contact" class="bg-gray-900 text-white py-12 text-center">
+       <div class="max-w-7xl mx-auto px-4">
+           <h1 class="text-2xl font-bold tracking-widest mb-4">170BEAUTY</h1>
+           <p class="text-gray-400 mb-8">為品牌尋找最具影響力的面孔，為美重新定義價值。</p>
+           <div class="flex justify-center space-x-6 mb-8 text-2xl text-gray-400">
+               <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+               <a href="#" class="hover:text-white"><i class="fab fa-facebook"></i></a>
+               <a href="#" class="hover:text-white"><i class="fab fa-line"></i></a>
+           </div>
+           <p class="text-sm text-gray-600">© 2024 170Beauty Co., Ltd. All Rights Reserved.</p>
+       </div>
+   </footer>
+
+</body>
+</html>
+
+________________
+3. 如何優化內容？
+* 照片替換：在程式碼中的 <img> 標籤，建議將 https://via.placeholder.com 替換為您實際擁有的模特兒宣傳照網址，以達到最佳視覺效果。
+* Instagram API 串接：如果您希望自動拉取模特兒最新的 IG 貼文，可以使用像是 Elfsight 或 LightWidget 等工具，將動態牆嵌入到 Model Card 中。
+* YouTube 頻道設定：我在程式碼中使用了 listType=user_uploads 的方式嘗試抓取最新影片，但最穩定的做法是嵌入該頻道最能代表品牌的一支「主打影片」ID。
+4. 未來擴展功能建議
+1. 模特兒分類：增加「高挑系」、「甜美系」、「歐美風」等標籤篩選功能。
+2. 模特兒詳情頁：點擊卡片進入專屬頁面，顯示身高、三圍、合作過的大牌紀錄。
+3. 線上預約系統：讓品牌主可以直接勾選想合作的模特兒並送出詢價單。
+您希望我針對某個特定的模特兒詳細介紹，或是需要我幫您撰寫一份網站的 Slogan (標語) 嗎？
